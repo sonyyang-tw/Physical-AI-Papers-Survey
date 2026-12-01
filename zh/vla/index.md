@@ -44,6 +44,8 @@ Scope：VLA 的核心動作生成機制設計 — token/action 如何被解碼�
 
 - [From Pixels to Actions: Towards Native Vision-Language-Action Policies]({{ site.baseurl }}/zh/vla/from-pixels-to-actions-towards-native-vision-language-action-policies-2611069180/) — arXiv:2611.06918（南洋理工大學 S-Lab / 商湯科技研究院，2026-11-04 新作）— NEO-VLA 以結構上完全無編碼器的設計讓視覺與語言在 backbone 中共同演化，動作專家可配置讀取不同深度層的 key/value，逐層分析顯示動作關鍵訊號常在最終視覺表徵形成前就已達峰值
 
+- [SAGE-3D: Semantic-Aware 3D Representations for Generalizable Vision-Language-Action Models]({{ site.baseurl }}/zh/vla/sage-3d-semantic-aware-3d-representations-for-generalizable-vision-language-ac-2611368150/) — arXiv:2611.36815（CoRL 2026，西湖大學 / 浙江大學 / 西安交通大學，2026-11-27 新作）— 以 SAFG 聯合編碼 RGB 語意、深度與指令產生 3D Reasoning Token，透過 FiLM 式幾何條件化解碼器注入動作頭，LIBERO-Spatial 達成業界首個 100% 飽和結果
+
 ### 2. Hierarchy: High-Level Planning/Reasoning vs Low-Level Control
 
 Scope：VLM/reasoner 負責任務分解、低階 policy 負責執行的階層式系統；含 VLA 的 chain-of-thought / latent reasoning。
@@ -165,12 +167,4 @@ Scope：VLA 內部機制的因果分析、探測、失敗預測。
 4. [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots]({{ site.baseurl }}/zh/vla/gr00t-n1-an-open-foundation-model-for-generalist-humanoid-robots-1945393079/) — arXiv:2503.14734 (NVIDIA) — dual-system 人形基礎模型
 5. [Helix: A Vision-Language-Action Model for Generalist Humanoid Control]({{ site.baseurl }}/zh/vla/helix-a-vision-language-action-model-for-generalist-humanoid-control-1945393112/) — Figure AI 官方部落格 — 首個支援人形上半身高頻全身控制的 VLA
 6. [π*0.6: a VLA That Learns From Experience]({{ site.baseurl }}/zh/vla/pistar06-a-vla-that-learns-from-experience-1978234561/) — arXiv:2511.14759 (Physical Intelligence) — 首次系統性將 RL（Recap 方法）整合進 π 系列模型，讓 VLA 從真實世界自主經驗中持續自我改進
-7. [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities]({{ site.baseurl }}/zh/vla/π07-a-steerable-generalist-robotic-foundation-model-with-emergent-capabilities-1951435101/) — arXiv:2604.15483 (Physical Intelligence) — 多樣情境條件訓練範式，以 episode metadata 與次目標圖片作為條件訊號，達成可組合泛化
-
----
-
-## 每日 Paper 推送記錄
-
-> 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
-
-_(目前無待歸檔項目 — 近 7 天內尚無新推送記錄。)_
+7. [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities]({{ site.baseurl }}/zh/vla/π
