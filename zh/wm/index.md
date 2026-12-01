@@ -48,6 +48,8 @@ Scope：大規模文字/動作條件影片生成器，定位為通用「世界�
 
 - [Rethinking Video Autoencoders for Interactive World Models (CADRE)]({{ site.baseurl }}/zh/wm/rethinking-video-autoencoders-for-interactive-world-models-2610301290/) — arXiv:2610.30129（Kyutai / UC Berkeley，2026-10-21 新作）— 開源因果 diffusion 表示 autoencoder 家族，系統性研究互動式 world model 應如何在時空壓縮上取捨，230 毫秒內反應、20 fps，構成延遲-品質前沿大部分最優點
 
+- [VivaWorld: Long-Horizon Video World Model With Compositional 3D Priors]({{ site.baseurl }}/zh/wm/vivaworld-long-horizon-video-world-model-with-compositional-3d-priors-2611335910/) — arXiv:2611.33591（NVIDIA，2026-11-25 新作）— 組合式混合 3D 表徵（重建點雲+生成式紋理網格）搭配全域/物件雙重 Plücker 射線相機嵌入，長影片生成的旋轉與平移誤差相較最強基線分別降低 23.4% 與 38.8%
+
 ### 2. Robot-Specific Action-Conditioned World Models（操作任務）
 
 Scope：直接與機器人動作空間耦合的 world model，用於規劃、policy imagination 或 policy-in-the-loop rollout。
@@ -169,12 +171,4 @@ Scope：定期重新定義此領域的綜述論文。
 
 ## 與 VLA 主題的邊界
 
-τ0-WM、VLAW、WoVR 等論文位於「world action model」交界處，歸類於本頁第2/6類，但同時與 [VLA Papers]({{ site.baseurl }}/zh/vla/) 頁面第7類「World Models Integration」重疊。
-
----
-
-## 每日 Paper 推送記錄
-
-> 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
-
-_(目前無待歸檔項目 — 近 7 天內尚無新推送記錄。)_
+τ0-WM、VLAW�
