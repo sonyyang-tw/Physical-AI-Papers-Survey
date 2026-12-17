@@ -87,6 +87,8 @@ Scope：直接與機器人動作空間耦合的 world model，用於規劃、pol
 
 - [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation]({{ site.baseurl }}/zh/wm/gr00t-2-scaling-robot-foundation-models-for-generalization-dexterity-and-adaptation-2611090001/) — NVIDIA GEAR 技術白皮書，2026-11-09 CoRL 2026 正式發表 — 新一代 world-action model，單一 2B 參數 checkpoint 涵蓋夾爪、靈巧手、人形三種具身，X-Adaptability 使人類示範技能可零遠端操作遷移至新機器人，Dexter-50 零樣本成功率 40%、5 次示範提升至 95%
 
+- [A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models (TwinWM)]({{ site.baseurl }}/zh/wm/twinwm-video-generators-as-physically-grounded-robot-world-models-2612084220/) — arXiv:2612.08422（中國科學院大學 / 上海科技大學 / 快手 KlingAI Research，2026-12-04 新作）— 將數位孿生重新定位為訓練時提供反事實接觸標籤的教師，搭配接觸加權 Flow-DPO 做偏好對齊微調，推論時完全脫離模擬器，真實放置召回率提升近 17 個百分點
+
 ### 3. World Models for Autonomous Driving
 
 Scope：用於駕駛場景生成、模擬、閉環評測與規劃的影片/latent world model。
@@ -181,6 +183,17 @@ Scope：定期重新定義此領域的綜述論文。
 
 > 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
 
+### 推送日期: 2026-12-17
+
+[A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models (TwinWM)]({{ site.baseurl }}/zh/wm/twinwm-video-generators-as-physically-grounded-robot-world-models-2612084220/)
+
+- **所屬主題分類**：第 2 類 Robot-Specific Action-Conditioned World Models（操作任務）
+- **來源與時效性**：arXiv:2612.08422（2026-12-04 提交），**2026-12-04 當日新作**；作者團隊來自中國科學院大學、上海科技大學與快手 KlingAI Research。選用此篇的原因：近日 arXiv world model 新作中，TwinWM 是少數明確提出「數位孿生作為訓練時監督來源」這一新穎切入點的論文，且提供工作單元、外部基準（Interactive World Simulator）、跨具身遷移三種場景的完整實驗驗證，方法論完整度與新穎性皆優於同期其他候選論文（如同為 2026-12 新作但實驗規模較小的世界模型蒸餾類論文）。
+- **為何選用**：（1）科技大廠/知名實驗室出品：快手 KlingAI Research 為具規模的影片生成模型研發團隊，與中國科學院大學、上海科技大學合作；（2）方法論真正創新：將數位孿生的角色從既有「訓練資料生成器」或「部署時模擬評測工具」重新定位為「訓練時提供反事實接觸標籤的教師」，搭配接觸加權 Flow-DPO 做偏好對齊微調，推論時完全不依賴模擬器，是對「world model 如何精確建模物理接觸」這一核心瓶頸的針對性新解法，而非既有技巧的增量疊加。
+- **條件摘要**：針對動作條件式影片世界模型僅以像素重建學習動態、而物理接觸僅佔畫面極小比例導致監督訊號稀疏的問題，TwinWM 將 330 億參數的影片-音訊生成器改造為多視角機器人世界模型，訓練時搭配校準的數位孿生執行真實與反事實動作以提供 3D 接觸標籤，透過 Twin Preference Optimization (TwinPO) 的接觸加權 Flow-DPO 微調 LoRA 轉接器。在 AgileX Piper 工作單元上，留出測試放置召回率由 48.1% 提升至 64.8%，真實影像初始化召回率提升五倍；在黑暗環境 Franka FR3 跨具身遷移實驗中，僅用 33 筆真實示範即可將真實一致性提升至 85.0%，並首次達成統計顯著的九策略閉環排序。主要限制為方法有效性高度依賴數位孿生本身的校準精度，且跨具身遷移仍需一定量真實資料與兩階段漸進式接地流程，並非完全零樣本。
+
+---
+
 ### 推送日期: 2026-12-16
 
 [GSWAM: A Unified Gaussian World Action Model for Robotic Manipulation]({{ site.baseurl }}/zh/wm/gswam-a-unified-gaussian-world-action-model-for-robotic-manipulation-2612013420/)
@@ -192,4 +205,4 @@ Scope：定期重新定義此領域的綜述論文。
 
 ---
 
-_(近 7 天內僅上述一筆新推送記錄。)_
+_(近 7 天內共兩筆新推送記錄：2026-12-17、2026-12-16。)_
