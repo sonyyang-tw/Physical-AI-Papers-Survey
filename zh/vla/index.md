@@ -95,6 +95,8 @@ Scope：處理非 Markov 長 horizon 操作任務的記憶機制（顯式語言�
 
 - [MEM: Multi-Scale Embodied Memory for Vision Language Action Models]({{ site.baseurl }}/zh/vla/mem-multi-scale-embodied-memory-for-vision-language-action-models-1996734521/) — arXiv:2603.03596（Physical Intelligence）— 短 horizon 影片記憶與長 horizon 語言記憶雙模態系統,支援長達十五分鐘的操作任務與情境中策略調整
 
+- [RoboTTT: Context Scaling for Robot Policies]({{ site.baseurl }}/zh/vla/robottt-context-scaling-for-robot-policies-2607152750/) — arXiv:2607.15275（CoRL 2026 Best Student Paper，NVIDIA GEAR / 史丹佛大學 / 德州大學奧斯汀分校）— 以測試時訓練 (TTT) 的快速權重取代 KV cache 式長情境建模，將視覺運動情境擴展至 8,000 時間步且不增加推論延遲，解鎖一次性人類影片模仿與線上即時改善能力
+
 ### 5. Data, Benchmarks & Simulation
 
 Scope：訓練語料、模擬環境，以及 VLA policy 的評測套件/穩健性壓力測試。
@@ -177,6 +179,17 @@ Scope：VLA 內部機制的因果分析、探測、失敗預測。
 
 > 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
 
+### 推送日期: 2026-12-17
+
+[RoboTTT: Context Scaling for Robot Policies]({{ site.baseurl }}/zh/vla/robottt-context-scaling-for-robot-policies-2607152750/)
+
+- **所屬主題分類**：第 4 類 Memory, History-Awareness & Long-Horizon Control
+- **來源與時效性**：arXiv:2607.15275（2026-07-16 提交），**2026 年 11 月於 CoRL 2026（Austin）獲頒 Best Student Paper Award**，並入選 21 篇 Oral 論文之一與 Best Paper Award 六篇決選論文之一；作者團隊來自 NVIDIA GEAR、史丹佛大學與德州大學奧斯汀分校。選用此篇而非當日/近期新作的原因：近兩日 arXiv VLA 新作多屬增量式效率或 benchmark 類工作，而 RoboTTT 作為 CoRL 2026 最高榮譽獎項之一的得主，方法論代表性與重要性遠高於一般新作，符合「拓寬搜尋視窗以找到尚未記錄過的重要論文」的選文原則。
+- **為何選用**：（1）top-conference 接受：獲 CoRL 2026 Best Student Paper Award 及 Oral 論文；（2）科技大廠/知名實驗室出品：NVIDIA GEAR 與史丹佛、UT Austin 合作；（3）方法論真正創新：首次將 Test-Time Training 的「快速權重」機制系統性整合進 VLA 的 DiT 動作頭，以測試時梯度下降取代 KV cache 式長情境建模，首次證明「情境長度」可作為機器人基礎模型的獨立擴展軸線，而非既有短歷史串接或記憶模組路線的增量改進。
+- **條件摘要**：針對現有 VLA 僅以單步或短歷史（2-8 幀）視覺運動情境運作、缺乏長期記憶能力的問題，RoboTTT 在 GR00T N1.7 的 DiT 每層後加入 TTT 層，以「序列動作強制」與「截斷式時間反向傳播」訓練配方，將情境擴展至 8,000 時間步且不增加推論延遲。在三項真實機器人長 horizon 組裝任務上，整體表現較單步基準線提升 87%，並首次完整完成耗時五分鐘、十階段的組裝任務；同時解鎖一次性人類影片模仿（6/10 成功 vs. 基準線 0/10）與 DAgger 蒸餾線上即時改善等新能力。主要限制為訓練成本隨情境長度增加，且尚未結合強化學習直接最佳化任務成功率。
+
+---
+
 ### 推送日期: 2026-12-16
 
 [BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation]({{ site.baseurl }}/zh/vla/bitvla-1-bit-vision-language-action-models-for-robotics-manipulation-2506075301/)
@@ -188,4 +201,4 @@ Scope：VLA 內部機制的因果分析、探測、失敗預測。
 
 ---
 
-_(近 7 天內僅上述一筆新推送記錄。)_
+_(近 7 天內共兩筆新推送記錄：2026-12-17、2026-12-16。)_
