@@ -89,6 +89,8 @@ Scope：直接與機器人動作空間耦合的 world model，用於規劃、pol
 
 - [A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models (TwinWM)]({{ site.baseurl }}/zh/wm/twinwm-video-generators-as-physically-grounded-robot-world-models-2612084220/) — arXiv:2612.08422（中國科學院大學 / 上海科技大學 / 快手 KlingAI Research，2026-12-04 新作）— 將數位孿生重新定位為訓練時提供反事實接觸標籤的教師，搭配接觸加權 Flow-DPO 做偏好對齊微調，推論時完全脫離模擬器，真實放置召回率提升近 17 個百分點
 
+- [MoRE: Mixture-of-Experts for Multi-Physics Robotic World Models]({{ site.baseurl }}/zh/wm/more-mixture-of-experts-for-multi-physics-robotic-world-models-2611253360/) — arXiv:2611.25336（CoRL 2026，伊利諾大學香檳分校 UIUC，2026-11-19 新作）— 以剛體/可變形/可抓握三種物理狀態為組織原則的混合運動專家 3D world model，顯式路由搭配狀態專屬歸納偏誤，跨物理狀態泛化與真實世界 MPC 閉環控制表現均優於既有單體或隱式 MoE 方案
+
 ### 3. World Models for Autonomous Driving
 
 Scope：用於駕駛場景生成、模擬、閉環評測與規劃的影片/latent world model。
@@ -183,6 +185,17 @@ Scope：定期重新定義此領域的綜述論文。
 
 > 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
 
+### 推送日期: 2026-12-18
+
+[MoRE: Mixture-of-Experts for Multi-Physics Robotic World Models]({{ site.baseurl }}/zh/wm/more-mixture-of-experts-for-multi-physics-robotic-world-models-2611253360/)
+
+- **所屬主題分類**：第 2 類 Robot-Specific Action-Conditioned World Models（操作任務）
+- **來源與時效性**：arXiv:2611.25336（2026-11-19 提交），論文留言欄位明確標註 **Accepted to CoRL 2026**；作者團隊來自伊利諾大學香檳分校（UIUC），獲 NSF 多項經費與 NVIDIA Academic Grant Program 支持。選用此篇的原因：近兩日 arXiv world model 新作多屬增量式視覺預測或 benchmark 類工作，而 MoRE 作為已確認的 CoRL 2026 論文，提出「以物理狀態（而非幾何表示法）作為 Mixture-of-Experts 路由組織原則」這一尚未被系統性處理過的切入點，方法論新穎性與完整度優於同期其他候選論文。
+- **為何選用**：（1）top-conference 接受：確認獲 CoRL 2026 接受；（2）知名學術團隊出品：UIUC 團隊，獲 NVIDIA Academic Grant Program 支持；（3）方法論真正創新：首次以「剛體/可變形、抓握/非抓握」物理狀態（而非既有工作慣用的幾何表示法或任務特定設計）作為 MoE 路由組織原則，搭配顯式路由與狀態專屬歸納偏誤（剛體專家強制 SE(3) 變換、可變形專家自由形式位移），是對「單一單體模型難以同時學習剛體與可變形動態」這一核心瓶頸的針對性新解法。
+- **條件摘要**：針對機器人 world model 難以跨異質物理狀態泛化、既有方法多為單一材質或任務特化的問題，MoRE 將場景與動作點雲編碼為統一表徵，透過顯式閘控函數路由至三個物理狀態專家（剛體、可變形抓握、可變形非抓握），各專家具備狀態專屬歸納偏誤。在混合模擬與真實資料上訓練，可與 MPC 整合支援閉環控制。跨物理狀態的動態預測準確度達到與領域專屬特權專家相當的表現，與 DINO-WM、PointWorld 等基準比較均有提升，真實世界 MPC 實驗（箱子推動、可變形物體姿態匹配）相較 Heuristic MPC 與無專家的單體 world model 持續達到更低的目標誤差。主要限制為尚未處理多物體同時互動的場景，且未顯式表示質量、摩擦力等細粒度物理屬性。
+
+---
+
 ### 推送日期: 2026-12-17
 
 [A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models (TwinWM)]({{ site.baseurl }}/zh/wm/twinwm-video-generators-as-physically-grounded-robot-world-models-2612084220/)
@@ -205,4 +218,4 @@ Scope：定期重新定義此領域的綜述論文。
 
 ---
 
-_(近 7 天內共兩筆新推送記錄：2026-12-17、2026-12-16。)_
+_(近 7 天內共三筆新推送記錄：2026-12-18、2026-12-17、2026-12-16。)_

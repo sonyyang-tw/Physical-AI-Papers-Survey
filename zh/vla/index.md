@@ -46,6 +46,8 @@ Scope：VLA 的核心動作生成機制設計 — token/action 如何被解碼�
 
 - [SAGE-3D: Semantic-Aware 3D Representations for Generalizable Vision-Language-Action Models]({{ site.baseurl }}/zh/vla/sage-3d-semantic-aware-3d-representations-for-generalizable-vision-language-ac-2611368150/) — arXiv:2611.36815（CoRL 2026，西湖大學 / 浙江大學 / 西安交通大學，2026-11-27 新作）— 以 SAFG 聯合編碼 RGB 語意、深度與指令產生 3D Reasoning Token，透過 FiLM 式幾何條件化解碼器注入動作頭，LIBERO-Spatial 達成業界首個 100% 飽和結果
 
+- [DAM-VLA: Decoupled Asynchronous Multimodal Vision Language Action model]({{ site.baseurl }}/zh/vla/dam-vla-decoupled-asynchronous-multimodal-vision-language-action-model-2606121050/) — arXiv:2606.12105（CoRL 2026，NVIDIA Seattle Robotics Lab / KIT Intuitive Robots Lab）— 以每模態獨立 latent 緩衝區取代單一同步時鐘，搭配閘控交叉注意力整合高頻力矩與視覺記憶，七項接觸豐富真實任務平均成功率較最強同步基準線提升超過一倍
+
 ### 2. Hierarchy: High-Level Planning/Reasoning vs Low-Level Control
 
 Scope：VLM/reasoner 負責任務分解、低階 policy 負責執行的階層式系統；含 VLA 的 chain-of-thought / latent reasoning。
@@ -179,6 +181,17 @@ Scope：VLA 內部機制的因果分析、探測、失敗預測。
 
 > 以下由排程任務自動新增，每篇新論文皆標註推送日期、所屬主題分類、來源（arXiv 當日新作 / top conference）。
 
+### 推送日期: 2026-12-18
+
+[DAM-VLA: Decoupled Asynchronous Multimodal Vision Language Action model]({{ site.baseurl }}/zh/vla/dam-vla-decoupled-asynchronous-multimodal-vision-language-action-model-2606121050/)
+
+- **所屬主題分類**：第 1 類 Architecture Paradigms（架構典範）
+- **來源與時效性**：arXiv:2606.12105（原始提交於 2026-06-10），2026 年 11 月正式發表為 **CoRL 2026** 會議論文（Proceedings of the Conference on Robot Learning）；作者團隊來自 Karlsruhe Institute of Technology (KIT) Intuitive Robots Lab，並與 NVIDIA Seattle Robotics Lab 合作（NVIDIA 研究頁面確認此為 CoRL 2026 論文，2026 年 11 月發表）。選用此篇而非當日/近期新作的原因：近兩日 arXiv VLA 新作（如 CP-VLA、NF-VLA、GPS-VLA）多屬增量式效率優化或記憶機制組合，而 DAM-VLA 作為已確認的 CoRL 2026 論文，提出了「多模態異步解耦」這一尚未被系統性處理過的架構原則，方法論代表性顯著優於近期增量式新作。
+- **為何選用**：（1）top-conference 接受：確認為 **CoRL 2026** 會議論文；（2）科技大廠/知名實驗室出品：NVIDIA Seattle Robotics Lab 與 KIT Intuitive Robots Lab 合作完成；（3）方法論真正創新：首次將「每個感測模態依其自然速率獨立更新」確立為 VLA 架構設計原則，而非既有工作慣用的固定比例快慢雙路徑分割或系統層級排程優化，搭配與模態訊號結構匹配的閘控交叉注意力整合機制，是對「VLA 繼承自 VLM 的單一同步時鐘」這一根本假設的直接挑戰。
+- **條件摘要**：針對 VLA 模型因繼承視覺語言預訓練的單一同步時鐘、導致高頻模態（如力矩）取樣不足、低頻模態（視覺）過度取樣、動作生成被最慢模態卡住的問題，DAM-VLA 為每個模態維護獨立 latent 緩衝區，依感測器自身速率刷新，動作頭透過閘控交叉注意力持續讀取所有緩衝區（視覺記憶用全域閘控、力矩用輸入相關閘控），同時保持預訓練骨幹權重不變。在七項接觸豐富真實世界操作任務上，較最強同步基準線的平均成功率提升超過一倍（95.2% vs. 40.95%），同時維持 100Hz 平滑反應式控制。主要限制為尚未利用高頻力矩做單一動作 chunk 內的即時修正，且視覺端僅部分解耦（相機仍以固定計時器更新）。
+
+---
+
 ### 推送日期: 2026-12-17
 
 [RoboTTT: Context Scaling for Robot Policies]({{ site.baseurl }}/zh/vla/robottt-context-scaling-for-robot-policies-2607152750/)
@@ -201,4 +214,4 @@ Scope：VLA 內部機制的因果分析、探測、失敗預測。
 
 ---
 
-_(近 7 天內共兩筆新推送記錄：2026-12-17、2026-12-16。)_
+_(近 7 天內共三筆新推送記錄：2026-12-18、2026-12-17、2026-12-16。)_
